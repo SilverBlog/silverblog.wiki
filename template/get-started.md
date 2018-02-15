@@ -16,16 +16,18 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 ```
 +--- index.html          # 首页模板
-+--- install.sh          # 主题安装脚本
 +--- post.html           # 文章页模板
++--- install.sh          # 主题安装脚本
 |
 +--- include             # 存放嵌入页面的文件夹
-|    +--- footer.html    # 头部模板
-|    +--- header.html    # 尾部模板
+|    +--- header.html    # 头部模板
+|    +--- footer.html    # 尾部模板
 |
 +--- static              # 存放 HTML 所需资源的文件夹
 |    +---（所有使用到的资源文件，如 CSS、JS 等）
 ```
+
+本指南只会介绍构建一个 SilverBlog 模板必需的内容，其它在实际项目中出现的模板标记语言，请查阅其它相关页面。
 
 ### public/header.html
 
@@ -35,12 +37,33 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 ```
 {% if page_info.title=="index" %}
-    {# 如果是首页，则设置 title 为网站名称，description 为网站介绍 #}
+    {# 如果是首页，则设置 title 变量为网站名称，description 变量为网站介绍 #}
     {% set title=system_config.Project_Name %}
     {% set description=system_config.Project_Description %}
 {% else %}
-    {# 如果是文章页，则设置 title 为文章标题，description 为文章简介 #}
+    {# 如果是文章页，则设置 title 变量为文章标题，description 变量为文章简介 #}
     {% set title=page_info.title %}
     {% set description=page_info.excerpt %}
 {% endif %}
+```
+
+然后应用这些变量：
+
+```
+<meta name="description" content="{{ description }}">
+<title>{{ title }}</title>
+```
+
+接下来引用 `static` 目录下的资源文件：
+
+```
+<link href="/static/{{ system_config.Theme }}/css/index.css" rel="stylesheet" type="text/css"/> 
+```
+
+之所以使用 `/static/{{ system_config.Theme }}`，是因为这样可以访问到主题根目录下的 `static` 文件夹下的所有内容。
+
+最后还需要引用用户自定义头部：
+
+```
+{% include "include/head.html" ignore missing %}
 ```
