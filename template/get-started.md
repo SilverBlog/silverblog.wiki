@@ -62,8 +62,36 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 之所以使用 `/static/{{ system_config.Theme }}`，是因为这样可以访问到主题根目录下的 `static` 文件夹下的所有内容。
 
-最后还需要引用用户自定义头部：
+> 其实 `system_config` 变量中，已经提供了整个 `config/system.json` 配置文件中的设定，你可以在任何时候调用里面的值。
+
+在 `<head>` 的最后还需要引用用户自定义头部：
 
 ```
 {% include "include/head.html" ignore missing %}
+```
+
+我们接下来在 header.html 中添加导航菜单：
+
+```
+<header>
+    <div class="wrap min">
+        <div class="head-title">
+            {# 项目名称，使用了在 config/system.json 中指定过的 Project_Name 值 #}
+            <h3 class="site-title"><a href="/">{{ system_config.Project_Name }}</a></h3>
+            <div class="toggle-btn"></div>
+        </div>
+        <ul class="head-menu" id="head-menu">
+            {# 对菜单列表进行循环，并通过判断是否为绝对路径 (absolute) 来输出不同的 url #}
+            {% for item in menu_list %}
+                {% if "absolute" in item %}
+                    {% set url = item.absolute %}
+                {% else %}
+                    {% set url = "/"+item.name %}
+                {% endif %}
+                <li><a href="{{url}}{% if static %}.html{% endif %}">{{ item.title }}</a></li>
+            {% endfor %}
+            <li><a href="/rss" target="_blank">订阅</a></li>
+        </ul>
+    </div>
+</header>
 ```
