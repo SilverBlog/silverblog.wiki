@@ -24,11 +24,15 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 为了便于开发模板，SilverBlog 会传输一些参数给模板引擎，这些可用的参数有：
 
-| 变量名称 | 用途 | 来源 |
-| - | - | - |
-| `system_config{}` | SilverBlog 配置项目 | `config/system.json` |
-| `page_list[]` | 文章列表（已分页的） | `config/page.json` |
-| `menu_list[]` | 菜单列表 | `config/menu.json` |
-| `template_config{}` | 主题配置项目 | `templates/你的主题名称/config.json` |
-
-###
+| 变量名称 | 用途 | 来源 | 适用范围 |
+| - | - | - | - |
+| `system_config{}` | SilverBlog 配置项目 | `config/system.json` | 全局 |
+| `template_config{}` | 主题配置项目 | `templates/你的主题名称/config.json` | 全局 |
+| `menu_list[]` | 菜单列表 | `config/menu.json` | 全局 |
+| `template_config{}` | 主题配置项目 | `templates/你的主题名称/config.json` | 全局 |
+| `static` | 是否为静态页面生成模式 | 程序 | 全局 |
+| `page_list[]` | 文章列表（已分页的） | `config/page.json`（分页后的列表） | `index` |
+| `now_page` | 当前页数 | 程序 | `index` |
+| `page_row` | 总计页数 | 程序 | `index` |
+| `page_info{}` | 当前文章详情 | `config/page.json`（单一列表项） | `post` |
+| `content` | 当前文章内容 | `document/当前文章.json` | `post` |
