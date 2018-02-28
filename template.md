@@ -36,3 +36,22 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 | `page_row` | 总计页数 | 程序 | `index` |
 | `page_info{}` | 当前文章详情 | `config/page.json`（单一列表项） | `post` |
 | `content` | 当前文章内容 | `document/当前文章.json` | `post` |
+
+## 常见用例
+
+### 输出本页文章列表
+
+```html
+{% for page_info in page_list %}
+<article>
+    {# 输出单项的标题 #}
+    <h1 class="title">
+        <a href="/{{ page_info.name }}{% if static %}.html{% endif %}">{{ page_info.title }}</a>
+    </h1>
+    {# 输出单项的时间 #}
+    <time data-date="{{ page_info.time }}">{{ page_info.time }}</time>
+    {# 输出单项的文章摘要 #}
+    <div class="content">{{ page_info.excerpt }}</div>
+</article>
+{% endfor %}
+```
