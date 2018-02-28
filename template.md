@@ -8,7 +8,27 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 ## 入口
 
-在制作模版时，你需要考虑两个入口：
+在制作模版时，你只需要考虑两个入口：
 
 * `index.html`：博客的首页（文章列表）
 * `post.html`：博客的文章页
+
+其余的页面部分（头部和尾部等），均可使用 `include` 语句自由引用，但是路径前面**务必**要包含 `system_config.Theme`。
+
+```
+{# 引用了主题根目录的 /include/header.html #}
+{% include system_config.Theme+"/include/header.html" %}
+```
+
+## 通用参数
+
+为了便于开发模板，SilverBlog 会传输一些参数给模板引擎，这些可用的参数有：
+
+| 变量名称 | 用途 | 来源 |
+| - | - | - |
+| `system_config{}` | SilverBlog 配置项目 | `config/system.json` |
+| `page_list[]` | 文章列表（已分页的） | `config/page.json` |
+| `menu_list[]` | 菜单列表 | `config/menu.json` |
+| `template_config{}` | 主题配置项目 | `templates/你的主题名称/config.json` |
+
+###
