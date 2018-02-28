@@ -37,11 +37,46 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 | `page_info{}` | 当前文章详情 | `config/page.json`（单一列表项） | `post` |
 | `content` | 当前文章内容 | `document/当前文章.json` | `post` |
 
+## 用户自定义头部和尾部
+
+用户可能需要在主题的头部和尾部插入一些自定义代码（网站统计、网页特效、挂件等），那么在开发主题时需要在合适的位置进行引用。
+
+```
+{# 用户自定义头部 HTML，建议放于 </head> 之前 #}
+{% include "include/head.html" ignore missing %}
+{# 用户自定义尾部 HTML，建议放于 </body> 之前 #}
+{% include "include/foot.html" ignore missing %}
+```
+
+同样是 `include` 语句，但是与主题内其它页面部分的引用不同，这里多了 `ignore missing` 参数，因为自定义头部和尾部作为一项可选配置，应该在引用时考虑到它们不存在的情况。
+
 ## 常见用例
+
+### 输出页面标题和介绍
+
+```html
+{# 针对不同页面输出适合它们的标题和介绍，这样就可以安心的把整个网站的 header 写在一个单一的文件内 #}
+{% if page_info.title=="index" %}
+    {% set title=system_config.Project_Name %}
+    {% set description=system_config.Project_Description %}
+{% else %}
+    {% set title=page_info.title %}
+    {% set description=page_info.excerpt %}
+{% endif %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    {% include "include/head.html" ignore missing %}
+</head>
+```
 
 ### 输出本页文章列表
 
 ```html
+{# 对本页每一篇文章信息进行渲染 #}
 {% for page_info in page_list %}
 <article>
     {# 输出单项的标题 #}
