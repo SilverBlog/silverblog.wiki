@@ -93,4 +93,37 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 ### 输出导航菜单
 
-（TBD）
+```html
+<ul>
+    {% for item in menu_list %}
+        {% if "absolute" in item %}
+            {% set url = item.absolute %}
+        {% else %}
+            {% set url = "/"+item.name %}
+        {% endif %}
+        <li><a href="{{url}}{% if static %}.html{% endif %}">{{ item.title }}</a></li>
+    {% endfor %}
+</ul>
+```
+
+### 输出文章
+
+```html
+<article>
+    <h1 class="title">{{ page_info.title }}</h1>
+    <time>{{ page_info.time }}</time>
+    <div class="content">{{ content|safe }}</div>
+    <section class="comment">{% include "include/comment.html" ignore missing %}</section>
+</article>
+```
+
+### 输出版权信息
+
+```html
+<footer>
+    <div class="wrap clearfix">
+        <span class="left">© {{ now_time|datetimeformat("%Y") }} <a href="/">{{ system_config.Project_Name }}</a></span>
+        <span class="right">Powered by <a href="http://github.com/SilverBlogTeam/SilverBlog" target="_blank">SilverBlog</a></span>
+    </div>
+</footer>
+```
