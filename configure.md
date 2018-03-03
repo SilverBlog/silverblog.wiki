@@ -16,7 +16,7 @@
 | - | - | - |
 | `Project_Name` | 博客名称 |  |
 | `Project_Description` | 博客介绍 |  |
-| `Project_URL | 博客的访问地址。注意不要以斜杠结尾，如 `https://www.example.com` |  |
+| `Project_URL` | 博客的访问地址。注意不要以斜杠结尾，如 `https://www.example.com` |  |
 | `Author_Image` | 博主的头像地址，可以是绝对或相对路径 |  |
 | `Author_Name` | 博主的昵称 |  |
 | `Author_Introduction` | 博主的介绍 |  |
@@ -41,7 +41,7 @@
 
 | 变量名称 | 用途 |
 | - | - |
-| `excerpt` | 文章摘要 |
-| `time` | 文章发布时间（UNIX 时间戳） |
 | `title` | 文章显示的标题 |
 | `name` | 文章名称（用于区分不同文章，在文章文件名和链接中显示） |
+| `time` | 文章发布时间（UNIX 时间戳） |
+| `excerpt` | 文章摘要 |
