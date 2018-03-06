@@ -95,6 +95,8 @@ $ curl \
 https://demo.silverblog.org/control/get_post_content
 ```
 
+结果返回以下内容：
+
 ```json
 {
     "title": "Demo Article | \u6f14\u793a\u6587\u7ae0",
