@@ -59,7 +59,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 ## 获取文章内容
 
-地址：`/control/get_post_content`
+* 地址：`/control/get_post_content`
 * HTTP 请求方式：POST
 
 ### 提交参数
@@ -104,7 +104,7 @@ https://demo.silverblog.org/control/get_post_content
 
 ## 发布文章
 
-地址：`/control/new`
+* 地址：`/control/new`
 * HTTP 请求方式：POST
 
 ### 提交参数
