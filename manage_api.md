@@ -59,7 +59,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 ## 获取文章内容
 
- 地址：`/control/get_post_content`
+地址：`/control/get_post_content`
 * HTTP 请求方式：POST
 
 ### 提交参数
@@ -76,7 +76,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 | 参数名 | 说明 |
 | - | - |
-| `content` | 文章内容（源文件内容） |
+| `content` | 文章内容（Markdown 源文件内容） |
 | `name` | 文章名称 |
 | `status` | 布尔值，请求是否成功 |
 | `title` | 文章标题 |
@@ -104,6 +104,35 @@ https://demo.silverblog.org/control/get_post_content
 
 ## 发布文章
 
+地址：`/control/new`
+* HTTP 请求方式：POST
+
+### 提交参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 必需 | 说明 |
+| - | - | - |
+| `content` | 是 | 文章内容（Markdown 源文件内容） |
+| `encode` | 是 | 用于校验身份的 hash，内容为文章标题原文 + API 密码的 MD5 值得到的字符串的 MD5 值 |
+| `name` | 是 | 文章名称 |
+| `title` | 是 | 文章标题 |
+
+`encode` 值得获得步骤可以使用以下伪代码表示：
+
+`getMD5(文章标题原文 + getMD5(API 密码))`
+
+### 返回参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 说明 |
+| - | - |
+| `name` | 文章名称 |
+| `status` | 布尔值，请求是否成功 |
+
+如果提供的 hash 没有通过验证（密码错误），则请求不成功。
+
 ### 示例
 
 ```bash
@@ -114,7 +143,6 @@ $ curl \
     "content": "我借助 curl 发布了这篇博文",
     "encode": "8e86b34cf927cc367607f58ad0815022",
     "name": "asdfghjkl",
-    "post_id": -1,
     "title": "我借助 curl 发布了这篇博文"}''' \
 https://demo.silverblog.org/control/new
 ```
