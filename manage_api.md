@@ -13,7 +13,28 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 ## API 说明
 
-### `/control/system_info`
+### 获取博客信息 `/control/system_info`
+
+#### HTTP 请求方式
+
+POST
+
+#### 提交参数
+
+该 API 不需要提交参数。
+
+#### 返回参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 说明 |
+| - | - |
+| `api_version` | API 版本 |
+| `author_introduction` | 博主的介绍 |
+| `project_description` | 博客介绍 |
+| `author_name` | 博主的昵称 |
+| `author_image` | 博主的头像地址 |
+| `project_name` | 博客名称 |
 
 ### `/control/get_list/<request_type>`
 
