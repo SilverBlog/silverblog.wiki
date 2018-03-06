@@ -8,3 +8,4 @@
 
 * [配置文件](configure)
 * [模板](template)
+* [管理 API](managa_api)
