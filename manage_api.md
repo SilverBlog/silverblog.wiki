@@ -5,24 +5,20 @@
 * [SilverCreator](https://c.silverblog.org)（[源码](https://github.com/SilverBlogTeam/SilverCreator)）
 * [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android)
 
-## 启用
-
-直接以 uwsgi 方式启动 SilverBlog 项目根目录下的 `control_server.py` 即可。
+如果需要启用，直接以 uwsgi 方式启动 SilverBlog 项目根目录下的 `control_server.py` 即可。
 
 SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启动信息。
 
-## API 说明
-
-### 获取博客信息
+## 获取博客信息
 
 * 地址：`/control/system_info`
 * HTTP 请求方式：POST
 
-#### 提交参数
+### 提交参数
 
 该 API 不需要提交参数。
 
-#### 返回参数
+### 返回参数
 
 为 JSON 格式，具体参数如下：
 
@@ -35,38 +31,38 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 | `author_image` | 博主的头像地址 |
 | `project_name` | 博客名称 |
 
-### 获取菜单列表
+## 获取菜单列表
 
 * 地址：`/control/get_menu_list`
 * HTTP 请求方式：POST
 
-#### 提交参数
+### 提交参数
 
 该 API 不需要提交参数。
 
-#### 返回参数
+### 返回参数
 
 为 `config/menu.json` 文件的内容。
 
-### 获取文章列表
+## 获取文章列表
 
 * 地址：`/control/get_post_list`
 * HTTP 请求方式：POST
 
-#### 提交参数
+### 提交参数
 
 该 API 不需要提交参数。
 
-#### 返回参数
+### 返回参数
 
 为 `config/page.json` 文件的内容。
 
-#### 获取文章内容
+## 获取文章内容
 
  地址：`/control/get_post_content`
 * HTTP 请求方式：POST
 
-#### 提交参数
+### 提交参数
 
 为 JSON 格式，具体参数如下：
 
@@ -74,7 +70,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 | - | - | - |
 | `post_id` | 是 | 希望获取内容的文章在 `config/page.json` 中的索引 ID |
 
-#### 返回参数
+### 返回参数
 
 为 JSON 格式，具体参数如下：
 
@@ -85,7 +81,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 | `status` | 布尔值，请求是否成功 |
 | `title` | 文章标题 |
 
-#### 示例
+### 示例
 
 ```bash
 $ curl \
