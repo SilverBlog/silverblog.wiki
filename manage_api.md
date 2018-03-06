@@ -1,0 +1,28 @@
+# 管理 API
+
+通过 SilverBlog 的管理 API，你可以轻松的对你的博客进行管理，包括添加、编辑、删除博文等操作。这些 API 也可以用于开发 SilverBlog 客户端：
+
+* [SilverCreator](https://c.silverblog.org)（[源码](https://github.com/SilverBlogTeam/SilverCreator)）
+* [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android)
+
+## 启用
+
+直接以 uwsgi 方式启动 SilverBlog 项目根目录下的 `control_server.py` 即可。
+
+SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启动信息。
+
+## API 说明
+
+### `/control/system_info`
+
+### `/control/get_list/<request_type>`
+
+### `/control/get_content/<request_type>`
+
+### `/control/edit/<request_type>`
+
+### `/control/delete`
+
+### `/control/new`
+
+### `/control/git_page_publish`
