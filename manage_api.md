@@ -60,3 +60,46 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 #### 返回参数
 
 为 `config/page.json` 文件的内容。
+
+#### 获取文章内容
+
+ 地址：`/control/get_post_content`
+* HTTP 请求方式：POST
+
+#### 提交参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 必需 | 说明 |
+| - | - | - |
+| `post_id` | 是 | 希望获取内容的文章在 `config/page.json` 中的索引 ID |
+
+#### 返回参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 说明 |
+| - | - |
+| `content` | 文章内容（源文件内容） |
+| `name` | 文章名称 |
+| `status` | 布尔值，请求是否成功 |
+| `title` | 文章标题 |
+
+#### 示例
+
+```bash
+$ curl \
+-H "Content-Type: application/json" \
+-X POST \
+-d '{"post_id": 0}' \
+https://demo.silverblog.org/control/get_post_content
+```
+
+```json
+{
+    "title": "Demo Article | \u6f14\u793a\u6587\u7ae0",
+    "name": "demo-article",
+    "content": "\nThis is SilverBlog's official demo server. Here you can try to add, modify, and delete articles to experience SilverBlog's convenience and speed...",
+    "status": true
+}
+```
