@@ -15,7 +15,7 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 其余的页面部分（头部和尾部等），均可使用 `include` 语句自由引用，但是路径前面**务必**要包含 `system_config.Theme`。
 
-```
+```html
 {# 引用了主题根目录的 /include/header.html #}
 {% include system_config.Theme+"/include/header.html" %}
 ```
@@ -41,7 +41,7 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 
 用户可能需要在主题的头部和尾部插入一些自定义代码（网站统计、网页特效、挂件等），那么在开发主题时需要在合适的位置进行引用。
 
-```
+```html
 {# 用户自定义头部 HTML，建议放于 </head> 之前 #}
 {% include "include/head.html" ignore missing %}
 {# 用户自定义尾部 HTML，建议放于 </body> 之前 #}
