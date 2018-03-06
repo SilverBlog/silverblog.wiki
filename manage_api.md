@@ -101,3 +101,26 @@ https://demo.silverblog.org/control/get_post_content
     "status": true
 }
 ```
+
+## 发布文章
+
+### 示例
+
+```bash
+$ curl \
+-H "Content-Type: application/json" \
+-X POST \
+-d '''{
+    "content": "我借助 curl 发布了这篇博文",
+    "encode": "8e86b34cf927cc367607f58ad0815022",
+    "name": "asdfghjkl",
+    "post_id": -1,
+    "title": "我借助 curl 发布了这篇博文"}''' \
+https://demo.silverblog.org/control/new
+```
+
+结果返回以下内容：
+
+```json
+{"name": "asdfghjkl", "status": true}
+```
