@@ -136,7 +136,7 @@ $ curl \
 -d '''{
     "content": "我借助 curl 发布了这篇博文",
     "encode": "8e86b34cf927cc367607f58ad0815022",
-    "name": "wo-jie-zhu--curl--fa-bu-le-zhe-pian-bo-wen",
+    "name": "",
     "title": "我借助 curl 发布了这篇博文"}''' \
 https://demo.silverblog.org/control/new
 ```
