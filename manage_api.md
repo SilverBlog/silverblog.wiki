@@ -5,9 +5,13 @@
 * [SilverCreator](https://c.silverblog.org)（[源码](https://github.com/SilverBlogTeam/SilverCreator)）
 * [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android)
 
-如果需要启用，直接以 uwsgi 方式启动 SilverBlog 项目根目录下的 `control_server.py` 即可。
+您可以使用 `python3 watch.py --control`来直接启动API服务器。
+
+使用Systemd安装的用户，安装时将自动启用该服务器。您可以使用 `systemd enable|disable|start|stop|restart silverblog_control` 管理服务器。
 
 SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启动信息。
+
+您可以使用 pip 安装 [qrcode_terminal](https://github.com/alishtory/qrcode-terminal) 依赖，之后执行 `python3 control_server.py` 生成自动化配置二维码。
 
 ## 获取博客信息
 
@@ -33,7 +37,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 ## 获取菜单列表
 
-* 地址：`/control/get_menu_list`
+* 地址：`/control/get_list/menu`
 * HTTP 请求方式：POST
 
 ### 提交参数
@@ -46,7 +50,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 ## 获取文章列表
 
-* 地址：`/control/get_post_list`
+* 地址：`/control/get_list/post`
 * HTTP 请求方式：POST
 
 ### 提交参数
@@ -59,7 +63,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 ## 获取文章内容
 
-* 地址：`/control/get_post_content`
+* 地址：`/control/get_content/post`
 * HTTP 请求方式：POST
 
 ### 提交参数
@@ -88,7 +92,7 @@ $ curl \
 -H "Content-Type: application/json" \
 -X POST \
 -d '{"post_id": 0}' \
-https://demo.silverblog.org/control/get_post_content
+https://demo.silverblog.org/control/get_content/post
 ```
 
 结果返回以下内容：
@@ -142,7 +146,7 @@ $ curl \
 -d '''{
     "content": "我借助 curl 发布了这篇博文",
     "encode": "8e86b34cf927cc367607f58ad0815022",
-    "name": "asdfghjkl",
+    "name": "this_is_a_test",
     "title": "我借助 curl 发布了这篇博文"}''' \
 https://demo.silverblog.org/control/new
 ```
@@ -150,5 +154,5 @@ https://demo.silverblog.org/control/new
 结果返回以下内容：
 
 ```json
-{"name": "asdfghjkl", "status": true}
+{"name": "this_is_a_test", "status": true}
 ```
