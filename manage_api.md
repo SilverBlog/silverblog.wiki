@@ -35,35 +35,24 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 | `author_image` | 博主的头像地址 |
 | `project_name` | 博客名称 |
 
-## 获取菜单列表
+## 获取列表
 
-* 地址：`/control/get_list/menu`
+* 地址：`/control/get_list/<list_type>`
 * HTTP 请求方式：POST
 
 ### 提交参数
 
-该 API 不需要提交参数。
+| 参数名 | 必需 | 说明 |
+| - | - | - |
+| `list_type` | 是 | 列表名称（menu/post) |
 
 ### 返回参数
 
-为 `config/menu.json` 文件的内容。
-
-## 获取文章列表
-
-* 地址：`/control/get_list/post`
-* HTTP 请求方式：POST
-
-### 提交参数
-
-该 API 不需要提交参数。
-
-### 返回参数
-
-为 `config/page.json` 文件的内容。
+为指定列表文件的内容。
 
 ## 获取文章内容
 
-* 地址：`/control/get_content/post`
+* 地址：`/control/get_content/<post_type>`
 * HTTP 请求方式：POST
 
 ### 提交参数
@@ -72,6 +61,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 
 | 参数名 | 必需 | 说明 |
 | - | - | - |
+| `post_type` | 是 | 文章类型（menu/post) |
 | `post_id` | 是 | 希望获取内容的文章在 `config/page.json` 中的索引 ID |
 
 ### 返回参数
@@ -82,7 +72,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 | - | - |
 | `content` | 文章内容（Markdown 源文件内容） |
 | `name` | 文章名称 |
-| `status` | 布尔值，请求是否成功 |
+| `status` | 布尔值，请求状态 |
 | `title` | 文章标题 |
 
 ### 示例
@@ -119,7 +109,7 @@ https://demo.silverblog.org/control/get_content/post
 | - | - | - |
 | `content` | 是 | 文章内容（Markdown 源文件内容） |
 | `encode` | 是 | 用于校验身份的 hash，内容为文章标题原文 + API 密码的 MD5 值得到的字符串的 MD5 值 |
-| `name` | 是 | 文章名称 |
+| `name` | 否 | 文章名称（为空将自动生成） |
 | `title` | 是 | 文章标题 |
 
 `encode` 值得获得步骤可以使用以下伪代码表示：
@@ -133,7 +123,7 @@ https://demo.silverblog.org/control/get_content/post
 | 参数名 | 说明 |
 | - | - |
 | `name` | 文章名称 |
-| `status` | 布尔值，请求是否成功 |
+| `status` | 布尔值，请求状态 |
 
 如果提供的 hash 没有通过验证（密码错误），则请求不成功。
 
@@ -146,7 +136,7 @@ $ curl \
 -d '''{
     "content": "我借助 curl 发布了这篇博文",
     "encode": "8e86b34cf927cc367607f58ad0815022",
-    "name": "this_is_a_test",
+    "name": "wo-jie-zhu--curl--fa-bu-le-zhe-pian-bo-wen",
     "title": "我借助 curl 发布了这篇博文"}''' \
 https://demo.silverblog.org/control/new
 ```
@@ -154,5 +144,5 @@ https://demo.silverblog.org/control/new
 结果返回以下内容：
 
 ```json
-{"name": "this_is_a_test", "status": true}
+{"name": "wo-jie-zhu--curl--fa-bu-le-zhe-pian-bo-wen", "status": true}
 ```
