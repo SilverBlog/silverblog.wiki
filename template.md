@@ -81,7 +81,7 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 <article>
     {# 输出单项的标题 #}
     <h1 class="title">
-        <a href="/{{ page_info.name }}{% if static %}.html{% endif %}">{{ page_info.title }}</a>
+        <a href="/{{ page_info.name }}">{{ page_info.title }}</a>
     </h1>
     {# 输出单项的时间 #}
     <time data-date="{{ page_info.time }}">{{ page_info.time }}</time>
@@ -101,7 +101,7 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
         {% else %}
             {% set url = "/"+item.name %}
         {% endif %}
-        <li><a href="{{url}}{% if static %}.html{% endif %}">{{ item.title }}</a></li>
+        <li><a href="{{url}}">{{ item.title }}</a></li>
     {% endfor %}
 </ul>
 ```
