@@ -34,7 +34,7 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 | `now_page` | 当前页数 | 程序 | `index` |
 | `page_row` | 总计页数 | 程序 | `index` |
 | `page_info{}` | 当前文章详情 | `config/page.json`（单一列表项） | `post` |
-| `content` | 当前文章内容 | `document/当前文章.json` | `post` |
+| `content` | 当前文章内容 | `document/当前文章.md` | `post` |
 
 ## 用户自定义头部和尾部
 
