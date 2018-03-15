@@ -105,6 +105,21 @@ SilverBlog 的模板其实非常容易制作，只要提前写好 HTML，套用�
 </ul>
 ```
 
+### 输出页码
+
+```html
+<nav class="pagination" role="navigation">
+    {% if now_page !=1 %}
+        <a class="newer-posts"
+           href="/index/{{ now_page - 1 }}">&larr;
+            上一页</a> {% endif %}
+    <span class="page-number">第 {{ now_page }} 页 ⁄ 共 {{ page_row }} 页</span>
+    {% if now_page != page_row and page_row != 1 %}
+        <a class="older-posts"
+           href="/index/{{ now_page + 1 }}">下一页 &rarr;</a> {% endif %}
+</nav>
+```
+
 ### 输出文章
 
 ```html
