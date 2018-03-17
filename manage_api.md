@@ -108,11 +108,11 @@ https://demo.silverblog.org/control/get_content/post
 | 参数名 | 必需 | 说明 |
 | - | - | - |
 | `content` | 是 | 文章内容（Markdown 源文件内容） |
-| `encode` | 是 | 用于校验身份的 hash，内容为文章标题原文 + API 密码的 MD5 值得到的字符串的 MD5 值 |
+| `sign` | 是 | 用于校验身份的 hash，内容为文章标题原文 + API 密码的 MD5 值得到的字符串的 MD5 值 |
 | `name` | 否 | 文章名称（为空将自动生成） |
 | `title` | 是 | 文章标题 |
 
-`encode` 值得获得步骤可以使用以下伪代码表示：
+`sign` 值得获得步骤可以使用以下伪代码表示：
 
 `getMD5(文章标题原文 + getMD5(API 密码))`
 
