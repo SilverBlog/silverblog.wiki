@@ -150,7 +150,7 @@ https://demo.silverblog.org/control/new
 
 ## 删除文章
 
-* 地址：`/control/get_content/<post_type>`
+* 地址：`/control/delete`
 
 ### 提交参数
 
