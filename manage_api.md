@@ -18,7 +18,6 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 ## 获取博客信息
 
 * 地址：`/control/system_info`
-* HTTP 请求方式：POST
 
 ### 提交参数
 
@@ -40,7 +39,6 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 ## 获取列表
 
 * 地址：`/control/get_list/<list_type>`
-* HTTP 请求方式：POST
 
 ### 提交参数
 
