@@ -4,6 +4,7 @@
 
 * [SilverCreator](https://c.silverblog.org)（[源码](https://github.com/SilverBlogTeam/SilverCreator)）
 * [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android)
+* [SilverBlog IOS](https://github.com/SilverBlogTeam/SilverBlog_ios)
 
 您可以使用 `python3 watch.py --control`来直接启动API服务器。
 
