@@ -7,7 +7,9 @@
 
 您可以使用 `python3 watch.py --control`来直接启动API服务器。
 
-使用Systemd安装的用户，安装时将自动启用该服务器。您可以使用 `systemd enable|disable|start|stop|restart silverblog_control` 管理服务器。
+所有http请求都使用POST。
+
+使用Systemd安装的用户，安装时将自动启用该服务器。您可以使用 `systemctl enable|disable|start|stop|restart silverblog_control` 管理服务器。
 
 SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启动信息。
 
@@ -53,7 +55,6 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的启
 ## 获取文章内容
 
 * 地址：`/control/get_content/<post_type>`
-* HTTP 请求方式：POST
 
 ### 提交参数
 
@@ -96,10 +97,10 @@ https://demo.silverblog.org/control/get_content/post
 }
 ```
 
-## 发布文章
+## 发布,编辑文章
 
-* 地址：`/control/new`
-* HTTP 请求方式：POST
+* 发布地址：`/control/new`
+* 编辑地址：`/control/edit/<list_type>`
 
 ### 提交参数
 
@@ -108,7 +109,7 @@ https://demo.silverblog.org/control/get_content/post
 | 参数名 | 必需 | 说明 |
 | - | - | - |
 | `content` | 是 | 文章内容（Markdown 源文件内容） |
-| `sign` | 是 | 用于校验身份的 hash，内容为文章标题原文 + API 密码的 MD5 值得到的字符串的 MD5 值 |
+| `sign` | 是 | 用于校验身份的 hash |
 | `name` | 否 | 文章名称（为空将自动生成） |
 | `title` | 是 | 文章标题 |
 
@@ -146,3 +147,24 @@ https://demo.silverblog.org/control/new
 ```json
 {"name": "wo-jie-zhu--curl--fa-bu-le-zhe-pian-bo-wen", "status": true}
 ```
+
+## 删除文章
+
+* 地址：`/control/get_content/<post_type>`
+
+### 提交参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 必需 | 说明 |
+| - | - | - |
+| `post_id` | 是 | 希望获取内容的文章在 `config/page.json` 中的索引 ID |
+| `sign` | 是 | 用于校验身份的 hash |
+
+### 返回参数
+
+为 JSON 格式，具体参数如下：
+
+| 参数名 | 说明 |
+| - | - |
+| `status` | 布尔值，请求状态 |
