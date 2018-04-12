@@ -1,10 +1,10 @@
-# 首页
+# 首頁
 
-欢迎查看 SilverBlog 的 wiki。
+歡迎查看 SilverBlog 的 wiki。
 
-这是一个基于 BSD 3-clause 开源协议的项目，请遵守开源协议。
+這是一個基於 BSD 3-clause 開源協議的專案，請遵守開源協議。
 
-## 目录
+## 目錄
 
 * [配置文件](configure)
 * [模板](template)
