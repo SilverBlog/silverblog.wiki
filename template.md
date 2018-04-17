@@ -80,7 +80,7 @@ SilverBlog 的模板其實非常容易製作，只要提前寫好 HTML，套用�
 <article>
     {# 輸出單項的標題 #}
     <h1 class="title">
-        <a href="/{{ page_info.name }}">{{ page_info.title }}</a>
+        <a href="/post/{{ page_info.name }}">{{ page_info.title }}</a>
     </h1>
     {# 輸出單項的時間 #}
     <time data-date="{{ page_info.time }}">{{ page_info.time }}</time>
@@ -98,7 +98,7 @@ SilverBlog 的模板其實非常容易製作，只要提前寫好 HTML，套用�
         {% if "absolute" in item %}
             {% set url = item.absolute %}
         {% else %}
-            {% set url = "/"+item.name %}
+            {% set url = "/post/"+item.name %}
         {% endif %}
         <li><a href="{{url}}">{{ item.title }}</a></li>
     {% endfor %}
@@ -136,7 +136,7 @@ SilverBlog 的模板其實非常容易製作，只要提前寫好 HTML，套用�
 ```html
 <footer>
     <div class="wrap clearfix">
-        <span class="left">© {{ now_time|datetimeformat("%Y") }} <a href="/">{{ system_config.Project_Name }}</a></span>
+        <span class="left">© {{ now_time|format_datetime("%Y") }} <a href="/">{{ system_config.Project_Name }}</a></span>
         <span class="right">Powered by <a href="http://github.com/SilverBlogTeam/SilverBlog" target="_blank">SilverBlog</a></span>
     </div>
 </footer>
