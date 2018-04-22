@@ -2,7 +2,7 @@
 
 ## 綜述
 
-SilverBlog 採用了 [Jinja2](http://jinja.pocoo.org/) 模板引擎來渲染頁面。關於 Jinja 的模板語言，可以通過查閱 [Jinja 的文檔](http://jinja.pocoo.org/docs/) 來了解，本知識庫僅介紹與 SilverBlog 模板有關的特定內容。
+SilverBlog 採用了 [Jinja2](http://jinja.pocoo.org/) 模板引擎來渲染頁面。關於 Jinja 的模板語言，可以通過查閱 [Jinja](http://jinja.pocoo.org/docs/) 的文檔來了解，本知識庫僅介紹與 SilverBlog 模板有關的特定內容。
 
 SilverBlog 的模板其實非常容易製作，只要提前寫好 HTML，套用對應的模板標記語言，一個 SilverBlog 模板就製作完成了。
 
@@ -48,6 +48,12 @@ SilverBlog 的模板其實非常容易製作，只要提前寫好 HTML，套用�
 ```
 
 同樣是`include` 語句，但是與主題內其它頁面部分的引用不同，這裡多了`ignore missing` 參數，因為自定義頭部和尾部作為一項可選配置，應該在引用時考慮到它們不存在的情況。
+
+## i18n 實現
+
+您可以將配置檔放至於主題目錄下的i18n目錄下。SilverBlog採用 [Market Codes](https://msdn.microsoft.com/en-us/library/dn783426(v=bsynd.50).aspx) 作為 i18n 的json文件命名標準。默認配置檔為 en-US。（system.json中未配置時）當無法找到en-US檔的時，將返回鍵名。
+
+您可以使用 `{{i18n|get_i18n_value("")}}` 來獲取鍵值。i18n是一個傳入的字典變量。
 
 ## 常見用例
 
