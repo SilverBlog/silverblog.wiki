@@ -151,5 +151,5 @@ SilverBlog 的模板其實非常容易製作，只要提前寫好 HTML，套用�
 ### 加入 SilverBlogTheme 組織的主題要求
 
 * 符合W3C標準，能夠在 FireFox 上正常運行
-* 引入Bplayer或者能夠兼容Bplayer標準之音樂播放器
+* 引入Bplayer或者能夠兼容Bplayer標準之音樂播放器(可以選擇不引入，使用瀏覽器默認播放器)
 * 符合SilverBlog主題規範，能夠正確加入Include中的文件
