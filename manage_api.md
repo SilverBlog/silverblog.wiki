@@ -57,6 +57,8 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 | - | - | - |
 | `post_id` | 是 | 希望獲取內容的文章在 `config/page.json` 中的索引 ID |
 
+`post_type` 是要操作的列表名稱(page/menu)
+
 ### 返回參數
 
 為 JSON 格式，具體參數如下：
@@ -105,7 +107,9 @@ https://demo.silverblog.org/control/get_content/post
 | `name` | 否 | 文章名稱（為空將自動生成） |
 | `title` | 是 | 文章標題 |
 
-`sign` 值得獲得步驟可以使用以下偽代碼表示：
+`list_type` 是要操作的列表名稱(page/menu)
+
+`sign` 值的獲得步驟可以使用以下偽代碼表示：
 
 `getMD5(文章標題原文 + getMD5(API 密碼))`
 
