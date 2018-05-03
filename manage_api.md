@@ -3,7 +3,7 @@
 通過 SilverBlog 的管理 API，你可以輕鬆的對你的博客進行管理，包括添加、編輯、刪除博文等操作。這些 API 也可以用於開發 SilverBlog 客戶端：
 
 * [SilverCreator](https://c.silverblog.org)（[源碼](https://github.com/SilverBlogTeam/SilverCreator)）
-* [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android)
+* [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android) ([Play 商店](https://play.google.com/store/apps/details?id=com.reallct.qwe7002.SilverBlog_client&utm_source=github&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1))
 * [SilverBlog IOS](https://github.com/SilverBlogTeam/SilverBlog_ios) (需要自己編譯與簽名，如有開發者賬戶能夠幫忙免費上架，感激不盡。)
 
 您可以使用 `python3 watch.py​​ --control`來直接啟動API服務器。
@@ -156,6 +156,22 @@ https://demo.silverblog.org/control/new
 | - | - | - |
 | `post_id` | 是 | 希望獲取內容的文章在 `config/page.json` 中的索引 ID |
 | `sign` | 是 | 用於校驗身份的 hash |
+
+### 返回參數
+
+為 JSON 格式，具體參數如下：
+
+| 參數名 | 說明 |
+| - | - |
+| `status` | 布爾值，請求狀態 |
+
+## 發佈gitlab-page
+
+* 地址：`/control/git_page_publish`
+
+### 提交參數
+
+空
 
 ### 返回參數
 
