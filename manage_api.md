@@ -3,7 +3,7 @@
 通過 SilverBlog 的管理 API，你可以輕鬆的對你的博客進行管理，包括添加、編輯、刪除博文等操作。這些 API 也可以用於開發 SilverBlog 客戶端：
 
 * [SilverCreator](https://c.silverblog.org)（[源碼](https://github.com/SilverBlogTeam/SilverCreator)）
-* [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android) ([Play 商店](https://play.google.com/store/apps/details?id=com.reallct.qwe7002.SilverBlog_client&utm_source=github&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1))
+* [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android) ([Play 商店](https://play.google.com/store/apps/details?id=org.SilverBlog.client))
 * [SilverBlog IOS](https://github.com/SilverBlogTeam/SilverBlog_ios) (需要自己編譯與簽名，如有開發者賬戶能夠幫忙免費上架，感激不盡。)
 
 您可以使用 `python3 watch.py​​ --control`來直接啟動API服務器。
