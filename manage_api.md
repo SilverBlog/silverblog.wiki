@@ -84,7 +84,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 | 參數名 | 必需 | 說明 |
 | - | - | - |
-| `uuid` | 文章的操作識別符|
+| `post_uuid` | 否 | (僅編輯)文章的操作識別符|
 | `content` | 是 | 文章內容（Markdown 源文件內容） |
 | `sign` | 是 | 用於校驗身份的 hash |
 | `name` | 否 | 文章名稱（為空將自動生成） |
