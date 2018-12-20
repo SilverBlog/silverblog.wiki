@@ -6,15 +6,17 @@
 * [SilverBlog Android](https://github.com/SilverBlogTeam/SilverBlog_Android) ([Play 商店](https://play.google.com/store/apps/details?id=org.SilverBlog.client))
 * [SilverBlog IOS](https://github.com/SilverBlogTeam/SilverBlog_ios) (需要自己編譯與簽名，如有開發者賬戶能夠幫忙免費上架，感激不盡。)
 
-您可以使用 `python3 watch.py​​ --control`來直接啟動API服務器。
+您可以使用 `./watch.py​​ --control`來直接啟動API服務器。
 
-所有http請求都使用POST。
+您可以使用 `--debug` 指令，在終端中進行Debug`。
 
-使用Systemd安裝的用戶，安裝時將自動啟用該服務器。您可以使用 `systemctl enable|disable|start|stop|restart silverblog_control` 管理服務器。
+所有操作請求都使用POST，所有獲取數據請求都可以使用GET。
+
+使用Systemd安裝的用戶，安裝時將自動啟用該服務器。您可以使用 `systemctl enable|disable|start|stop|restart {安裝名稱}@control` 管理服務器。
 
 SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟動信息。
 
-您可以使用 pip 安裝 [qrcode_terminal](https://github.com/alishtory/qrcode-terminal) 依賴，之後執行 `python3 control_server.py` 生成自動化配置二維碼。
+您可以使用 `./manage.py qrcode` 生成自動化配置二維碼。
 
 ## 獲取博客信息
 
@@ -39,7 +41,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 ## 獲取列表
 
-* 地址：`/control/get_list/<list_type>`
+* 地址：`/control/v2/get/list/<list_type>`
 
 ### 返回參數
 
@@ -47,7 +49,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 ## 獲取文章內容
 
-* 地址：`/control/get_content/<post_type>`
+* 地址：`/control/v2/get/content/<post_type>`
 
 ### 提交參數
 
@@ -55,7 +57,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 | 參數名 | 必需 | 說明 |
 | - | - | - |
-| `post_id` | 是 | 希望獲取內容的文章在 `config/page.json` 中的索引 ID |
+| `post_uuid` | 是 | 希望獲取內容的文章在 `config/page.json` 中的UUID |
 
 `post_type` 是要操作的列表名稱(page/menu)
 
@@ -65,36 +67,16 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 | 參數名 | 說明 |
 | - | - |
+| `uuid` | 文章的操作識別符|
 | `content` | 文章內容（Markdown 源文件內容） |
 | `name` | 文章名稱 |
 | `status` | 布爾值，請求狀態 |
 | `title` | 文章標題 |
 
-### 示例
-
-```bash
-$ curl \
--H "Content-Type: application/json" \
--X POST \
--d '{"post_id": 0}' \
-https://demo.silverblog.org/control/get_content/post
-```
-
-結果返回以下內容：
-
-```json
-{
-    "title": "Demo Article | \u6f14\u793a\u6587\u7ae0",
-    "name": "demo-article",
-    "content": "\nThis is SilverBlog's official demo server. Here you can try to add, modify, and delete articles to experience SilverBlog's convenience and speed...",
-    "status": true
-}
-```
-
 ## 發布,編輯文章
 
-* 發布地址：`/control/new`
-* 編輯地址：`/control/edit/<list_type>`
+* 發布地址：`/control/v2/new`
+* 編輯地址：`/control/v2/edit/<list_type>`
 
 ### 提交參數
 
@@ -102,16 +84,17 @@ https://demo.silverblog.org/control/get_content/post
 
 | 參數名 | 必需 | 說明 |
 | - | - | - |
+| `uuid` | 文章的操作識別符|
 | `content` | 是 | 文章內容（Markdown 源文件內容） |
 | `sign` | 是 | 用於校驗身份的 hash |
 | `name` | 否 | 文章名稱（為空將自動生成） |
 | `title` | 是 | 文章標題 |
-
+| `send_time` | 是 | 發送時間 |
 `list_type` 是要操作的列表名稱(page/menu)
 
 `sign` 值的獲得步驟可以使用以下偽代碼表示：
 
-`getMD5(文章標題原文 + getMD5(API 密碼))`
+`hmac.sha512(key:password + send_time,message:title + name + sha512(content))`
 
 ### 返回參數
 
@@ -121,32 +104,15 @@ https://demo.silverblog.org/control/get_content/post
 | - | - |
 | `name` | 文章名稱 |
 | `status` | 布爾值，請求狀態 |
+| `uuid` | （可選）新增文章的uuid |
 
 如果提供的 hash 沒有通過驗證（密碼錯誤），則請求不成功。
 
-### 示例
-
-```bash
-$ curl \
--H "Content-Type: application/json" \
--X POST \
--d '''{
-    "content": "我借助 curl 發布了這篇博文",
-    "encode": "8e86b34cf927cc367607f58ad0815022",
-    "name": "",
-    "title": "我借助 curl 發布了這篇博文"}''' \
-https://demo.silverblog.org/control/new
-```
-
-結果返回以下內容：
-
-```json
-{"name": "wo-jie-zhu--curl--fa-bu-le-zhe-pian-bo-wen", "status": true}
-```
+如果狀態爲403，則服務器處於拒絕任何寫入請求狀態。該狀態爲大量錯誤hash導致的，您可以稍後或者重啓服務器來解除這個狀態。
 
 ## 刪除文章
 
-* 地址：`/control/delete`
+* 地址：`/control/v2/delete`
 
 ### 提交參數
 
@@ -154,8 +120,13 @@ https://demo.silverblog.org/control/new
 
 | 參數名 | 必需 | 說明 |
 | - | - | - |
-| `post_id` | 是 | 希望獲取內容的文章在 `config/page.json` 中的索引 ID |
+| `post_uuid` | 是 | 希望獲取內容的文章在 `config/page.json` 中的UUID |
 | `sign` | 是 | 用於校驗身份的 hash |
+| `send_time` | 是 | 發送時間 |
+
+`sign` 值的獲得步驟可以使用以下偽代碼表示：
+
+`hmac.sha512(key:password + send_time,message:title + name + uuid)`
 
 ### 返回參數
 
@@ -170,8 +141,14 @@ https://demo.silverblog.org/control/new
 * 地址：`/control/git_page_publish`
 
 ### 提交參數
+| 參數名 | 必需 | 說明 |
+| - | - | - |
+| `sign` | 是 | 用於校驗身份的 hash |
+| `send_time` | 是 | 發送時間 |
 
-空
+`sign` 值的獲得步驟可以使用以下偽代碼表示：
+
+`hmac.sha512(key:password + send_time,message:"git_page_publish")`
 
 ### 返回參數
 
