@@ -138,7 +138,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 ## 發佈gitlab-page
 
-* 地址：`/control/git_page_publish`
+* 地址：`/control/v2/git_page_publish`
 
 ### 提交參數
 | 參數名 | 必需 | 說明 |
