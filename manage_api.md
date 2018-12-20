@@ -89,7 +89,8 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 | `sign` | 是 | 用於校驗身份的 hash |
 | `name` | 否 | 文章名稱（為空將自動生成） |
 | `title` | 是 | 文章標題 |
-| `send_time` | 是 | 發送時間 |
+| `send_time` | 是 | 發送時間（13位時間戳） |
+
 `list_type` 是要操作的列表名稱(page/menu)
 
 `sign` 值的獲得步驟可以使用以下偽代碼表示：
@@ -122,7 +123,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 | - | - | - |
 | `post_uuid` | 是 | 希望獲取內容的文章在 `config/page.json` 中的UUID |
 | `sign` | 是 | 用於校驗身份的 hash |
-| `send_time` | 是 | 發送時間 |
+| `send_time` | 是 | 發送時間（13位時間戳） |
 
 `sign` 值的獲得步驟可以使用以下偽代碼表示：
 
@@ -144,7 +145,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 | 參數名 | 必需 | 說明 |
 | - | - | - |
 | `sign` | 是 | 用於校驗身份的 hash |
-| `send_time` | 是 | 發送時間 |
+| `send_time` | 是 | 發送時間（13位時間戳） |
 
 `sign` 值的獲得步驟可以使用以下偽代碼表示：
 
