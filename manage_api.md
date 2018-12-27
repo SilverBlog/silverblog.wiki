@@ -135,7 +135,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 `sign` 值的獲得步驟可以使用以下偽代碼表示：
 
-`hmac.sha512(key:password + send_time,message:title + name + uuid)`
+`hmac.sha512(key:password + send_time,message:uuid + title + name )`
 
 ### 返回參數
 
