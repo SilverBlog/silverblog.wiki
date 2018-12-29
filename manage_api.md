@@ -20,7 +20,7 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 
 管理API密碼可以由以下僞代碼實現：
 
-`hmac.sha512(key:"SiLvErBlOg",message:md5(密碼原文))`
+`hmac.sha256(key:"SiLvErBlOg",message:md5(密碼原文))`
 
 
 ## 獲取博客信息
