@@ -75,7 +75,6 @@ SilverBlog 的示例 pm2 配置文件中，包含有 `SilverBlog_Control` 的啟
 | `uuid` | 文章的操作識別符|
 | `content` | 文章內容（Markdown 源文件內容） |
 | `name` | 文章名稱 |
-| `status` | 布爾值，請求狀態 |
 | `title` | 文章標題 |
 
 ## 發布,編輯文章
